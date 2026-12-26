@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142536">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Мой заработок">
+  <title>Мой заработок</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root{--bg:#f3f5f7;--card:#fff;--ink:#17212b;--muted:#718096;--line:#e4e9ee;--blue:#1769aa;--green:#16834a;--red:#b83232;--nav:#142536;--shadow:0 3px 14px #17212b0d}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+    header{background:var(--nav);color:white;padding:calc(16px + env(safe-area-inset-top)) 18px 17px;position:sticky;top:0;z-index:5}
+    header .sub{font-size:12px;color:#b9c9d6;margin-top:3px} h1{font-size:21px;margin:0;font-weight:750}
+    main{max-width:620px;margin:auto;padding:14px}
+    .tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fff;border-top:1px solid var(--line);display:flex;padding:7px 5px calc(7px + env(safe-area-inset-bottom));justify-content:space-around}
+    .tab{border:0;background:none;color:var(--muted);font-size:12px;padding:7px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:76px}.tab b{font-size:20px;font-weight:500}.tab.active{color:var(--blue);font-weight:700}
+    .card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid #edf0f3}
+    .hero{background:linear-gradient(135deg,#142536,#234b68);color:white;border:0}
+    .muted{color:var(--muted)} .hero .muted{color:#c1d0dc}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--muted)}
+    .amount{font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.7px;margin:7px 0 12px;font-variant-numeric:tabular-nums}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#ffffff16;border-radius:11px;padding:10px 8px}.metric small{display:block;color:#c1d0dc;font-size:11px;margin-bottom:5px}.metric strong{font-size:15px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row.wrap{flex-wrap:wrap}
+    h2{font-size:17px;margin:0 0 12px} h3{font-size:14px;margin:0 0 8px}
+    label{display:block;font-size:13px;font-weight:650;margin:0 0 6px}
+    input,select,textarea{width:100%;border:1px solid #d7dfe6;background:#fff;border-radius:11px;padding:13px 12px;font:inherit;color:var(--ink);outline:none;min-height:47px}
+    input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa18}
+    .field{margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    button{font:inherit;cursor:pointer}.btn{border:0;border-radius:12px;padding:14px 15px;font-weight:750;width:100%;background:var(--blue);color:white;min-height:48px}
+    .btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.light{background:#eaf2f8;color:#17547f}.btn.gray{background:#edf0f3;color:#344454}.btn.small{width:auto;min-height:36px;padding:8px 11px;font-size:13px}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .order{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);gap:10px}.order:last-child{border-bottom:0}
+    .order .num{font-size:12px;color:var(--muted)}.order strong{font-size:16px;font-variant-numeric:tabular-nums}
+    .actions{display:flex;gap:6px}.iconbtn{border:0;background:#eef2f5;border-radius:9px;padding:8px 9px;color:#344454}
+    .pill{display:inline-block;background:#e8f4ec;color:#167342;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700}
+    .notice{background:#fff7e6;border:1px solid #f1dfb7;padding:11px;border-radius:11px;font-size:13px;color:#77551a;margin-bottom:12px}
+    .empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:14px}
+    .statline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:12px}.statline:last-child{border:0}
+    .statline span{color:var(--muted);font-size:13px}.statline strong{text-align:right;font-variant-numeric:tabular-nums}
+    .daycard{padding:13px;border:1px solid var(--line);border-radius:13px;margin:9px 0;background:#fff}
+    .daycard .date{font-weight:750}.daycard .summary{font-size:13px;color:var(--muted);margin-top:5px}
+    .hidden{display:none!important}.hint{font-size:12px;color:var(--muted);line-height:1.45}
+    .section-title{margin:18px 2px 9px;font-size:13px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.05em}
+    .modal{position:fixed;inset:0;background:#101b27a8;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+    .sheet{background:white;border-radius:20px 20px 14px 14px;padding:20px;width:min(100%,560px);max-height:88vh;overflow:auto}
+    .sheet h2{margin-bottom:16px}.sheet-actions{display:flex;gap:9px;margin-top:12px}.sheet-actions button{flex:1}
+    .topspace{margin-top:10px}
+    @media(min-width:600px){main{padding:20px}.modal{align-items:center}.sheet{border-radius:18px}}
+  </style>
+</head>
+<body>
+<header><h1>Мой заработок</h1><div class="sub">Учёт заказов, пробега и топлива · офлайн</div></header>
+<main>
+  <section id="workView">
+    <div id="notStarted">
+      <div class="card">
+        <h2>Начало рабочего дня</h2>
+        <p class="muted" style="font-size:14px;margin-top:-3px">Введи показание одометра перед началом работы.</p>
+        <div class="field"><label for="startMileage">Начальный пробег, км</label><input id="startMileage" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Например, 125430"></div>
+        <button class="btn green" id="startDayBtn">Начать день</button>
+      </div>
+      <div class="card"><h2>Последний результат</h2><div id="lastResult" class="empty">Пока нет завершённых рабочих дней</div></div>
+    </div>
+    <div id="activeDay" class="hidden">
+      <div class="card hero">
+        <div class="row"><span class="eyebrow" style="color:#c1d0dc">Заработок сегодня</span><span class="pill" id="workStatus">ДЕНЬ ОТКРЫТ</span></div>
+        <div class="amount" id="todayIncome">0 ₽</div>
+        <div class="grid">
+          <div class="metric"><small>Заказов</small><strong id="todayCount">0</strong></div>
+          <div class="metric"><small>Пробег</small><strong id="todayDistance">— км</strong></div>
+          <div class="metric"><small>Топливо*</small><strong id="todayFuel">— ₽</strong></div>
+        </div>
+        <div class="hint" style="color:#c1d0dc;margin-top:9px">*Предварительно — по пробегу на момент завершения дня.</div>
+      </div>
+      <div class="card">
+        <h2>Пробег</h2>
+        <div class="statline"><span>Начальный</span><strong id="activeStartMileage">—</strong></div>
+        <div class="field topspace"><label for="currentMileage">Текущий пробег (необязательно)</label><input id="currentMileage" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Можно заполнить в конце дня"></div>
+        <button class="btn light" id="saveCurrentMileage">Сохранить текущий пробег</button>
+      </div>
+      <div class="card">
+        <h2>Добавить заказ</h2>
+        <div class="field"><label for="orderAmount">Сумма заказа, ₽</label><input id="orderAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Например, 1500"></div>
+        <div class="field"><label for="orderNote">Комментарий (необязательно)</label><input id="orderNote" type="text" maxlength="80" placeholder="Например, заказ №..."></div>
+        <button class="btn green" id="addOrderBtn">+ Добавить заказ</button>
+      </div>
+      <div class="card">
+        <div class="row"><h2 style="margin:0">Заказы сегодня</h2><span class="muted" id="ordersLabel">0 шт.</span></div>
+        <div id="ordersList" class="empty">Заказов пока нет</div>
+      </div>
+      <button class="btn red" id="finishDayBtn">Завершить день</button>
+    </div>
+  </section>
+
+  <section id="statsView" class="hidden">
+    <div class="card">
+      <h2>Статистика</h2>
+      <div class="field"><label for="periodSelect">Период</label><select id="periodSelect"><option value="day">Сегодня</option><option value="week" selected>Текущая неделя</option><option value="month">Текущий месяц</option><option value="year">Текущий год</option><option value="all">За всё время</option></select></div>
+      <div class="hero card" style="margin:0;padding:15px">
+        <div class="eyebrow" style="color:#c1d0dc">Выручка за период</div><div class="amount" id="statIncome">0 ₽</div>
+        <div class="grid">
+          <div class="metric"><small>Чистыми*</small><strong id="statNet">0 ₽</strong></div>
+          <div class="metric"><small>Пробег</small><strong id="statKm">0 км</strong></div>
+          <div class="metric"><small>Заказов</small><strong id="statOrders">0</strong></div>
+        </div>
+      </div>
+      <div class="statline"><span>Расходы на топливо</span><strong id="statFuel">0 ₽</strong></div>
+      <div class="statline"><span>Средний заработок за день</span><strong id="statAverage">0 ₽</strong></div>
+      <div class="statline"><span>Средняя сумма заказа</span><strong id="statAvgOrder">0 ₽</strong></div>
+      <div class="statline"><span>Заработок на 1 км после топлива</span><strong id="statPerKm">—</strong></div>
+      <p class="hint">*«Чистыми» здесь означает выручку за вычетом расчётного топлива. Другие расходы не учитываются.</p>
+    </div>
+    <div class="card"><h2>Рабочие дни периода</h2><div id="periodDays" class="empty">Нет завершённых дней за этот период</div></div>
+  </section>
+
+  <section id="historyView" class="hidden">
+    <div class="card"><h2>История рабочих дней</h2><div class="hint">Открой день, чтобы посмотреть или исправить заказы и пробег.</div><div id="historyList" class="topspace empty">История пока пустая</div></div>
+  </section>
+
+  <section id="settingsView" class="hidden">
+    <div class="card">
+      <h2>Настройки автомобиля</h2>
+      <p class="hint">Эти параметры задаются один раз и применяются к новым рабочим дням. Изменение настроек не переписывает расчёты уже сохранённых дней.</p>
+      <div class="field"><label for="fuelConsumption">Расход топлива на 100 км, литров</label><input id="fuelConsumption" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Например, 8.5"></div>
+      <div class="field"><label for="fuelPrice">Стоимость 1 литра, ₽</label><input id="fuelPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Например, 65"></div>
+      <div class="notice">Расход топлива рассчитывается по формуле: пробег × расход на 100 км ÷ 100 × цена литра.</div>
+      <button class="btn" id="saveSettingsBtn">Сохранить настройки</button>
+    </div>
+    <div class="card">
+      <h2>Резервная копия</h2>
+      <p class="hint">Данные хранятся только в этом браузере на этом телефоне. Экспортируй резервную копию время от времени, чтобы не потерять историю при очистке Safari или смене телефона.</p>
+      <button class="btn light" id="exportBtn">Скачать резервную копию</button>
+      <div class="field topspace"><label for="importFile">Восстановить из копии</label><input id="importFile" type="file" accept="application/json"></div>
+      <button class="btn gray" id="importBtn">Импортировать копию</button>
+    </div>
+    <div class="card">
+      <h2>О приложении</h2><p class="hint">Работает офлайн после первого открытия и загрузки файлов. Данные не отправляются на сервер.</p>
+      <button class="btn gray" id="installHelpBtn">Как установить на iPhone</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="work"><b>＋</b>Работа</button>
+  <button class="tab" data-tab="stats"><b>▥</b>Статистика</button>
+  <button class="tab" data-tab="history"><b>◷</b>История</button>
+  <button class="tab" data-tab="settings"><b>⚙</b>Настройки</button>
+</nav>
+
+<div id="modalRoot"></div>
+<script src="app.js"></script>
+</body>
+</html>
